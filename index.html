@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>UniShare — University Application Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg:#fffbe3; --card:#ffffff; --ink:#2a1650; --muted:#6f6490;
+    --purple:#8a5cd6; --dpurple:#34195e; --lpurple:#e6b8e6; --lp-soft:#f6e6f6;
+    --pink:#ffb6c1; --yellow:#fffacd; --gray:#d6d6d6; --silver:#c0c0c0;
+    --blue:#7b8fb0; --sage:#9caf88; --emerald:#50c878;
+    --line:#e9dff3; --field:#fdf9ff; --on-purple:#ffffff;
+    --s-adm:#d4f0dc; --s-adm-t:#17713c; --s-rej:#ffdbe0; --s-rej-t:#9b2237;
+    --s-wl:#fff3b0; --s-wl-t:#7a5a00; --s-enr:#dbe3f2; --s-enr-t:#2d4170;
+    --s-int:#ecd3f0; --s-int-t:#6a2c8c; --s-app:#ececec; --s-app-t:#4b4560;
+    --shadow:0 6px 24px rgba(52,25,94,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#1f1136; --card:#2d1a4d; --ink:#f4ecff; --muted:#b9a9d6;
+      --purple:#a77be8; --dpurple:#12081f; --lp-soft:#3b2561; --line:#43306a; --field:#25163f;
+      --s-adm:#1f4a33; --s-adm-t:#9ae6b6; --s-rej:#5a2631; --s-rej-t:#ffb3c0;
+      --s-wl:#55481a; --s-wl-t:#ffe48a; --s-enr:#2b3a5e; --s-enr-t:#b5c6ee;
+      --s-int:#4c2b6a; --s-int-t:#e8c3f5; --s-app:#3c3050; --s-app-t:#d3c8e6;
+      --shadow:0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#1f1136; --card:#2d1a4d; --ink:#f4ecff; --muted:#b9a9d6;
+    --purple:#a77be8; --dpurple:#12081f; --lp-soft:#3b2561; --line:#43306a; --field:#25163f;
+    --s-adm:#1f4a33; --s-adm-t:#9ae6b6; --s-rej:#5a2631; --s-rej-t:#ffb3c0;
+    --s-wl:#55481a; --s-wl-t:#ffe48a; --s-enr:#2b3a5e; --s-enr-t:#b5c6ee;
+    --s-int:#4c2b6a; --s-int-t:#e8c3f5; --s-app:#3c3050; --s-app-t:#d3c8e6;
+    --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+  .hand{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive}
+
+  /* BALLOONS */
+  #sky{position:fixed;inset:0;z-index:0;overflow:hidden}
+  .balloon{position:absolute;width:var(--w,58px);height:calc(var(--w,58px)*1.22);border-radius:50% 50% 48% 48%/58% 58% 42% 42%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.65) 0 11%,transparent 12%),var(--c);
+    cursor:pointer;opacity:.85;animation:bob var(--d,6s) ease-in-out infinite alternate;touch-action:manipulation;transition:opacity .4s}
+  .balloon::after{content:"";position:absolute;left:50%;bottom:-7px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-bottom:8px solid var(--c);border-top:0}
+  .balloon::before{content:"";position:absolute;left:50%;top:100%;width:2px;height:46px;margin-top:5px;background:linear-gradient(var(--silver),transparent);transform:skewX(-8deg)}
+  @keyframes bob{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(var(--dx,10px),-26px) rotate(3deg)}}
+  .balloon.pop{animation:none;transform:scale(1.5);opacity:0;transition:transform .12s ease-out,opacity .12s}
+  .balloon.gone{visibility:hidden;transform:scale(.2);opacity:0;transition:none}
+  .bit{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:50;animation:fly .65s ease-out forwards}
+  @keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.balloon{animation:none}}
+
+  .wrap{position:relative;z-index:1;pointer-events:none}
+  .panel,.card,.toolbar,header h1,header p,footer p{pointer-events:auto}
+
+  header{padding:54px 20px 56px;text-align:center;color:var(--on-purple);
+    background:linear-gradient(135deg,var(--dpurple),var(--purple));border-radius:0 0 46px 46px;pointer-events:auto}
+  header h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:800;letter-spacing:-1.5px;line-height:1.05}
+  header h1 span{color:var(--lpurple)}
+  header p{max-width:480px;margin:10px auto 0;font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.55rem;color:var(--yellow);font-weight:600}
+
+  .container{max-width:1180px;margin:0 auto;padding:30px 20px 10px}
+  .layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+  .left{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding:4px 6px 12px 2px;pointer-events:none}
+
+  .panel,.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+  .panel{padding:24px;border-top:6px solid var(--purple)}
+  .panel h2{font-size:1.35rem;font-weight:800;letter-spacing:-.4px}
+  .panel .hint{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.3rem;color:var(--purple);margin:0 0 4px}
+
+  label{display:block;font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.3rem;font-weight:700;color:var(--ink);margin:14px 0 3px}
+  label small{font-family:"Inter",sans-serif;font-weight:400;font-size:.74rem;color:var(--muted)}
+  input[type=text],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.9rem;background:var(--field);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--lpurple);border-color:var(--purple)}
+  textarea{resize:vertical;min-height:84px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .row{display:flex;gap:7px;margin-bottom:8px;align-items:center}
+  .row input[type=text]{flex:1;min-width:0}
+  .row select{width:124px;flex:none}
+  .btn-remove{flex:none;width:32px;height:32px;border:none;border-radius:50%;background:var(--s-rej);color:var(--s-rej-t);cursor:pointer;font-size:1rem;font-weight:700}
+  .btn-add{margin-top:2px;padding:5px 14px;background:var(--lp-soft);cursor:pointer;border:1.5px dashed var(--purple);border-radius:999px;color:var(--purple);font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.2rem;font-weight:700}
+  .btn-add:hover{background:var(--lpurple);color:var(--dpurple)}
+  .btn-submit{width:100%;margin-top:22px;padding:13px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--dpurple));color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(138,92,214,.4)}
+  .extra-sec{padding:10px 12px 10px;background:var(--yellow);border-radius:16px;color:#34195e}
+  .extra-sec .btn-add{background:#fff}
+
+  .toolbar{display:flex;gap:12px;margin-bottom:18px;align-items:center;flex-wrap:wrap}
+  .toolbar input{flex:1;min-width:180px;border-radius:999px;padding:12px 18px;background:var(--card)}
+  .toolbar .count{font-weight:700;font-size:.9rem;color:var(--muted);white-space:nowrap}
+  .feed{display:grid;gap:18px;padding-bottom:50px}
+  .card{padding:20px 22px}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .author{font-weight:800;font-size:1.1rem}
+  .program{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.3rem;color:var(--purple);font-weight:700;line-height:1.2}
+  .btn-delete{border:none;background:none;color:var(--muted);cursor:pointer;font-size:1.2rem;width:30px;height:30px;border-radius:50%}
+  .btn-delete:hover{background:var(--s-rej);color:var(--s-rej-t)}
+  .sub{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.2rem;font-weight:700;margin:10px 0 2px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:var(--s-app);color:var(--s-app-t);border-radius:10px;padding:4px 11px;font-size:.82rem}
+  .chip b{color:var(--ink)}
+  .chip.act{background:var(--lp-soft)}
+  .chip i{font-style:normal;color:var(--muted)}
+  .uni-list{list-style:none;margin-top:12px}
+  .uni-list li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-weight:600;font-size:.93rem}
+  .badge{font-size:.74rem;font-weight:700;padding:3px 11px;border-radius:999px}
+  .st-admitted{color:var(--s-adm-t);background:var(--s-adm)}
+  .st-rejected{color:var(--s-rej-t);background:var(--s-rej)}
+  .st-waitlisted{color:var(--s-wl-t);background:var(--s-wl)}
+  .st-enrolled{color:var(--s-enr-t);background:var(--s-enr)}
+  .st-interview{color:var(--s-int-t);background:var(--s-int)}
+  .st-applied{color:var(--s-app-t);background:var(--s-app)}
+  details{border-top:1px solid var(--line);padding:10px 0;margin-top:6px}
+  summary{cursor:pointer;font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-weight:700;font-size:1.25rem;color:var(--purple)}
+  details p{white-space:pre-wrap;margin-top:6px;font-size:.92rem;line-height:1.6}
+  .empty{text-align:center;font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.6rem;padding:40px 0}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 20px 28px}
+
+  .uni-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .btn-applied{border:1.5px solid var(--purple);background:transparent;color:var(--purple);border-radius:999px;padding:2px 11px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+  .btn-applied:hover{background:var(--lp-soft)}
+  .btn-applied.on{background:var(--purple);color:#fff}
+  .cm{padding:10px 12px;margin:8px 0;background:var(--lp-soft);border-radius:14px}
+  .cm-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem}
+  .cm p{margin-top:2px}
+  .role{font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--s-app);color:var(--s-app-t)}
+  .r-student{background:var(--s-adm);color:var(--s-adm-t)}
+  .r-applicant{background:var(--s-int);color:var(--s-int-t)}
+  .cm-time{margin-left:auto;color:var(--muted);font-size:.72rem}
+  .cm-empty{color:var(--muted)}
+  .cm-form{margin-top:10px}
+  .cm-row{display:flex;gap:8px;margin-bottom:8px}
+  .cm-row input{flex:1;min-width:0}
+  .cm-row select{width:150px;flex:none}
+  .cm-form textarea{min-height:64px}
+  .btn-cm{margin-top:8px;padding:8px 18px;border:none;border-radius:999px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.left{position:static;max-height:none;overflow:visible}}
+  @media (max-width:520px){.grid2{grid-template-columns:1fr}.row select{width:106px}}
+</style>
+</head>
+<body>
+
+<div id="sky" aria-hidden="true"></div>
+
+<div class="wrap">
+<header>
+  <h1>Uni<span>Share</span></h1>
+  <p>real application stories from real students ♡</p>
+</header>
+
+<div class="container">
+ <div class="layout">
+
+  <!-- LEFT -->
+  <aside class="left">
+    <form class="panel" id="shareForm">
+      <h2>Share your application</h2>
+      <p class="hint">your story helps the next applicant</p>
+
+      <div class="grid2">
+        <div><label for="fName">Your name</label>
+          <input type="text" id="fName" placeholder="Blank = anonymous" /></div>
+        <div><label for="fCycle">Application cycle</label>
+          <input type="text" id="fCycle" placeholder="e.g. Fall 2026" /></div>
+      </div>
+
+      <label for="fProgram">Program / major</label>
+      <input type="text" id="fProgram" placeholder="e.g. MSc Computer Science" />
+
+      <label>My stats</label>
+      <div id="statRows"></div>
+      <button type="button" class="btn-add" id="addStat">+ add stat (GPA, SAT, IELTS…)</button>
+
+      <label>Extracurricular activities</label>
+      <div class="extra-sec">
+        <div id="extraRows"></div>
+        <button type="button" class="btn-add" id="addExtra">+ add extracurricular</button>
+      </div>
+
+      <label>Universities I applied to</label>
+      <div id="uniRows"></div>
+      <button type="button" class="btn-add" id="addUni">+ add university</button>
+
+      <label for="fLetter">Motivational letter <small>(optional)</small></label>
+      <textarea id="fLetter" placeholder="Paste your letter here if you want to share it…"></textarea>
+
+      <label for="fNotes">Notes &amp; interview experience <small>(optional)</small></label>
+      <textarea id="fNotes" placeholder="How was the interview? Any tips for others?"></textarea>
+
+      <button type="submit" class="btn-submit">Share my application</button>
+    </form>
+  </aside>
+
+  <!-- RIGHT -->
+  <section>
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="🔍 Search by university, program, activity or name…" />
+      <span class="count" id="count"></span>
+    </div>
+    <main class="feed" id="feed"></main>
+  </section>
+
+ </div>
+</div>
+
+<footer><p id="storeNote"></p></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* SUPABASE */
+const SUPABASE_URL = "https://iljqhxvvwxibnzdhtfeh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_qw7YpORCmnoqP-Wxrm_leg_QvbXZw7G";
+const SUPABASE_TABLE = "applications";
+
+let sb = null;
+try {
+  if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} catch (e) { console.error("Supabase init failed", e); }
+
+const KEY = "unishare_posts_v2";
+const seed = [{
+  id: 1, name: "Anonymous", program: "BSc Computer Science", cycle: "Fall 2025",
+  stats: [{label:"GPA",value:"3.9 / 4.0"},{label:"SAT",value:"1480"},{label:"IELTS",value:"7.5"}],
+  extras: [{name:"Robotics club",role:"Captain, 2 years"},{name:"Math olympiad",role:"Regional finalist"},{name:"Volunteer tutoring",role:"150+ hours"}],
+  unis: [{name:"TU Munich",status:"Admitted"},{name:"TU Delft",status:"Enrolled"},{name:"ETH Zurich",status:"Rejected"}],
+  letter: "",
+  notes: "TU Delft interview was very friendly — mostly motivation questions and one logic puzzle. ETH Zurich had no interview; rejection came by email in late March. Tip: start your motivation letter early and tailor it to each program!"
+}];
+
+/* DATA */
+async function loadPosts() {
+  if (sb) {
+    const { data, error } = await sb.from(SUPABASE_TABLE).select("*").order("created_at", { ascending: false });
+    if (error) { console.error(error); return []; }
+    return data;
+  }
+  try { const p = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(p)) return p; } catch (e) {}
+  return seed;
+}
+async function insertPost(post) {
+  if (sb) {
+    const { id, ...row } = post;
+    const { data, error } = await sb.from(SUPABASE_TABLE).insert(row).select().single();
+    if (error) { alert("Could not save: " + error.message); return null; }
+    return data;
+  }
+  return post;
+}
+async function removePost(id) {
+  if (sb) { const { error } = await sb.from(SUPABASE_TABLE).delete().eq("id", id); if (error) { alert("Could not delete: " + error.message); return false; } }
+  return true;
+}
+function saveLocal() { if (!sb) { try { localStorage.setItem(KEY, JSON.stringify(posts)); } catch (e) {} } }
+
+/*  STAFF */
+const XKEY = "unishare_extra_v2";
+let meId = "local";
+try { meId = localStorage.getItem("unishare_me") || ("u" + Math.random().toString(36).slice(2) + Date.now().toString(36)); localStorage.setItem("unishare_me", meId); } catch (e) {}
+let extra = { comments: [], interests: [] };
+try { extra = JSON.parse(localStorage.getItem(XKEY)) || extra; } catch (e) {}
+function saveExtra() {
+  if (sb) return;
+  extra = { comments: posts.flatMap(p => p.comments || []), interests: posts.flatMap(p => p.interests || []) };
+  try { localStorage.setItem(XKEY, JSON.stringify(extra)); } catch (e) {}
+}
+async function initAuth() {            //  anonymous
+  if (!sb) return;
+  try {
+    let { data: { session } } = await sb.auth.getSession();
+    if (!session) { const r = await sb.auth.signInAnonymously(); if (r.error) console.error(r.error); session = r.data && r.data.session; }
+    if (session) meId = session.user.id;
+  } catch (e) { console.error(e); }
+}
+async function loadAll() {
+  await initAuth();
+  const apps = await loadPosts();
+  let comments = extra.comments, interests = extra.interests;
+  if (sb) {
+    const [c, i] = await Promise.all([
+      sb.from("comments").select("*").order("created_at", { ascending: true }),
+      sb.from("interests").select("*")]);
+    comments = c.data || []; interests = i.data || [];
+  }
+  apps.forEach(p => {
+    p.comments = comments.filter(c => String(c.application_id) === String(p.id));
+    p.interests = interests.filter(x => String(x.application_id) === String(p.id));
+  });
+  return apps;
+}
+
+/*  UI  */
+const STATUSES = ["Applied","Interview","Admitted","Rejected","Waitlisted","Enrolled"];
+const stClass = {Admitted:"st-admitted",Rejected:"st-rejected",Waitlisted:"st-waitlisted",Enrolled:"st-enrolled",Interview:"st-interview",Applied:"st-applied"};
+let posts = [];
+const feed = document.getElementById("feed"), search = document.getElementById("search"), count = document.getElementById("count");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("storeNote").textContent = "Data is stored locally in your browser until Supabase is connected.";
+
+function addRow(containerId, html) {
+  const div = document.createElement("div");
+  div.className = "row";
+  div.innerHTML = html + `<button type="button" class="btn-remove" title="Remove">×</button>`;
+  div.querySelector(".btn-remove").onclick = () => div.remove();
+  document.getElementById(containerId).appendChild(div);
+}
+const addStatRow = (l = "", v = "") => addRow("statRows",
+  `<input type="text" class="stat-label" placeholder="Label (GPA, SAT…)" value="${esc(l)}" />
+   <input type="text" class="stat-value" placeholder="Value (3.8 / 4.0)" value="${esc(v)}" />`);
+const addExtraRow = (n = "", r = "") => addRow("extraRows",
+  `<input type="text" class="ex-name" placeholder="Activity (Debate club…)" value="${esc(n)}" />
+   <input type="text" class="ex-role" placeholder="Role / achievement" value="${esc(r)}" />`);
+const addUniRow = (n = "", s = "Applied") => addRow("uniRows",
+  `<input type="text" class="uni-name" placeholder="University name" value="${esc(n)}" />
+   <select>${STATUSES.map(x => `<option ${x===s?"selected":""}>${x}</option>`).join("")}</select>`);
+function resetRows() {
+  ["statRows","extraRows","uniRows"].forEach(id => document.getElementById(id).innerHTML = "");
+  addStatRow("GPA"); addStatRow("IELTS / TOEFL"); addExtraRow(); addUniRow();
+}
+document.getElementById("addStat").onclick = () => addStatRow();
+document.getElementById("addExtra").onclick = () => addExtraRow();
+document.getElementById("addUni").onclick = () => addUniRow();
+resetRows();
+
+function cardHtml(p) {
+  const stats = (p.stats || []).map(s => `<span class="chip"><b>${esc(s.label)}</b> ${esc(s.value)}</span>`).join("");
+  const extras = (p.extras || []).map(x => `<span class="chip act"><b>${esc(x.name)}</b>${x.role ? ` <i>· ${esc(x.role)}</i>` : ""}</span>`).join("");
+  const unis = p.unis.map((u, i) => {
+    const ints = (p.interests || []).filter(x => x.university === u.name);
+    const on = ints.some(x => x.user_id === meId);
+    return `<li><span>${esc(u.name)}</span><span class="uni-right"><button type="button" class="btn-applied${on ? " on" : ""}" data-id="${esc(p.id)}" data-ui="${i}">${on ? "✓ Applying" : "+ I’m applying"}${ints.length ? " · " + ints.length : ""}</button><span class="badge ${stClass[u.status] || "st-applied"}">${esc(u.status)}</span></span></li>`;
+  }).join("");
+  return `<article class="card">
+    <div class="card-head">
+      <div><div class="author">${esc(p.name)}</div>
+      <div class="program">${esc(p.program || "Undeclared major")}${p.cycle ? " · " + esc(p.cycle) : ""}</div></div>
+      ${(!sb || p.owner_id === meId) ? `<button class="btn-delete" data-id="${esc(p.id)}" title="Delete">×</button>` : ""}
+    </div>
+    ${stats ? `<div class="sub">stats</div><div class="chips">${stats}</div>` : ""}
+    ${extras ? `<div class="sub">extracurriculars</div><div class="chips">${extras}</div>` : ""}
+    <ul class="uni-list">${unis}</ul>
+    ${p.letter ? `<details><summary>📄 Motivational letter</summary><p>${esc(p.letter)}</p></details>` : ""}
+    ${p.notes ? `<details><summary>📝 Notes &amp; interview</summary><p>${esc(p.notes)}</p></details>` : ""}
+    ${commentsHtml(p)}
+  </article>`;
+}
+const ROLES = { applicant: "Applicant", student: "Studies there", other: "Other" };
+const openComments = new Set();
+function commentsHtml(p) {
+  const cs = p.comments || [];
+  const list = cs.map(c => `<div class="cm"><div class="cm-head"><b>${esc(c.author_name || "Anonymous")}</b><span class="role r-${esc(c.role || "other")}">${esc(ROLES[c.role] || "Other")}</span><span class="cm-time">${esc(new Date(c.created_at).toLocaleDateString())}</span></div><p>${esc(c.body)}</p></div>`).join("");
+  return `<details class="comments" data-id="${esc(p.id)}" ${openComments.has(String(p.id)) ? "open" : ""}><summary>💬 Comments (${cs.length})</summary>${list || `<p class="cm-empty">No comments yet — ask a question or share feedback.</p>`}
+    <div class="cm-form" data-id="${esc(p.id)}"><div class="cm-row"><input type="text" class="cm-name" placeholder="Your name (optional)" maxlength="60" /><select class="cm-role"><option value="applicant">I’m applying</option><option value="student">I study there</option><option value="other">Other</option></select></div><textarea class="cm-body" maxlength="1000" placeholder="Write a question, feedback or advice…"></textarea><button type="button" class="btn-cm">Post comment</button></div></details>`;
+}
+feed.addEventListener("toggle", e => {
+  const d = e.target;
+  if (d.classList && d.classList.contains("comments")) { d.open ? openComments.add(d.dataset.id) : openComments.delete(d.dataset.id); }
+}, true);
+feed.addEventListener("click", async e => {
+  const ap = e.target.closest(".btn-applied");
+  if (ap) {
+    const p = posts.find(x => String(x.id) === ap.dataset.id); if (!p) return;
+    const uni = p.unis[+ap.dataset.ui].name;
+    p.interests = p.interests || [];
+    const mine = p.interests.find(x => x.university === uni && x.user_id === meId);
+    if (mine) {
+      if (sb) { const { error } = await sb.from("interests").delete().eq("id", mine.id); if (error) { alert(error.message); return; } }
+      p.interests = p.interests.filter(x => x !== mine);
+    } else {
+      let row = { id: Date.now(), application_id: p.id, university: uni, user_id: meId };
+      if (sb) { const { data, error } = await sb.from("interests").insert({ application_id: p.id, university: uni }).select().single(); if (error) { alert(error.message); return; } row = data; }
+      p.interests.push(row);
+    }
+    saveExtra(); render(search.value); return;
+  }
+  const cb = e.target.closest(".btn-cm");
+  if (cb) {
+    const form = cb.closest(".cm-form");
+    const p = posts.find(x => String(x.id) === form.dataset.id); if (!p) return;
+    const body = form.querySelector(".cm-body").value.trim(); if (!body) return;
+    const base = { application_id: p.id, author_name: form.querySelector(".cm-name").value.trim() || "Anonymous", role: form.querySelector(".cm-role").value, body };
+    let row = { ...base, id: Date.now(), owner_id: meId, created_at: new Date().toISOString() };
+    if (sb) { const { data, error } = await sb.from("comments").insert(base).select().single(); if (error) { alert("Could not post: " + error.message); return; } row = data; }
+    p.comments = (p.comments || []).concat(row);
+    openComments.add(String(p.id));
+    saveExtra(); render(search.value);
+  }
+});
+
+function render(filter = "") {
+  const f = filter.toLowerCase();
+  const shown = posts.filter(p => !f || p.name.toLowerCase().includes(f) ||
+    (p.program || "").toLowerCase().includes(f) ||
+    p.unis.some(u => u.name.toLowerCase().includes(f)) ||
+    (p.extras || []).some(x => x.name.toLowerCase().includes(f)));
+  feed.innerHTML = shown.length ? shown.map(cardHtml).join("")
+    : `<div class="empty">No stories found — be the first to share one! ☜</div>`;
+  count.textContent = `${shown.length} ${shown.length === 1 ? "story" : "stories"}`;
+}
+search.addEventListener("input", () => render(search.value));
+feed.addEventListener("click", async e => {
+  const btn = e.target.closest(".btn-delete");
+  if (!btn) return;
+  if (!(await removePost(btn.dataset.id))) return;
+  posts = posts.filter(p => String(p.id) !== btn.dataset.id);
+  saveLocal(); render(search.value);
+});
+document.getElementById("shareForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const stats = [...document.querySelectorAll("#statRows .row")].map(r => ({
+    label: r.querySelector(".stat-label").value.trim(), value: r.querySelector(".stat-value").value.trim()
+  })).filter(s => s.label && s.value);
+  const extras = [...document.querySelectorAll("#extraRows .row")].map(r => ({
+    name: r.querySelector(".ex-name").value.trim(), role: r.querySelector(".ex-role").value.trim()
+  })).filter(x => x.name);
+  const unis = [...document.querySelectorAll("#uniRows .row")].map(r => ({
+    name: r.querySelector(".uni-name").value.trim(), status: r.querySelector("select").value
+  })).filter(u => u.name);
+  if (!unis.length) { alert("Please add at least one university."); return; }
+  const saved = await insertPost({
+    id: Date.now(),
+    name: document.getElementById("fName").value.trim() || "Anonymous",
+    program: document.getElementById("fProgram").value.trim(),
+    cycle: document.getElementById("fCycle").value.trim(),
+    stats, extras, unis,
+    letter: document.getElementById("fLetter").value.trim(),
+    notes: document.getElementById("fNotes").value.trim()
+  });
+  if (!saved) return;
+  posts.unshift(saved); saveLocal(); render(search.value);
+  e.target.reset(); resetRows();
+  feed.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+loadAll().then(p => { posts = p; render(); });
+
+/*  BALLOON_2 */
+(function () {
+  const sky = document.getElementById("sky");
+  const colors = ["#e6b8e6","#8a5cd6","#ffb6c1","#7b8fb0","#9caf88","#fffacd","#50c878","#c0c0c0","#34195e"];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function place(b) {
+    b.style.left = rnd(2, 92) + "%";
+    b.style.top = rnd(8, 78) + "%";
+    b.style.setProperty("--w", Math.round(rnd(44, 76)) + "px");
+    b.style.setProperty("--d", rnd(4.5, 8).toFixed(1) + "s");
+    b.style.setProperty("--dx", Math.round(rnd(-16, 16)) + "px");
+    b.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+  }
+  function burst(x, y, color) {
+    for (let i = 0; i < 9; i++) {
+      const s = document.createElement("span");
+      const a = (Math.PI * 2 * i) / 9, r = rnd(30, 70);
+      s.className = "bit";
+      s.style.cssText = `left:${x}px;top:${y}px;background:${color};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 700);
+    }
+  }
+  function pop(b, ev) {
+    if (b.classList.contains("pop") || b.classList.contains("gone")) return;
+    const rc = b.getBoundingClientRect();
+    burst(rc.left + rc.width / 2, rc.top + rc.height / 2, getComputedStyle(b).getPropertyValue("--c"));
+    b.classList.add("pop");
+    setTimeout(() => b.classList.add("gone"), 130);
+    setTimeout(() => {                                   // respawn after 30 seconds
+      b.classList.remove("pop", "gone");
+      place(b);
+      b.style.opacity = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => b.style.opacity = ""));
+    }, 30000);
+  }
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement("div");
+    b.className = "balloon";
+    place(b);
+    b.addEventListener("pointerdown", e => pop(b, e));
+    b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && e.buttons) pop(b, e); });
+    sky.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>
