@@ -3,4 +3,4 @@ UniShare is a website where students share their university applications, whethe
 # Website 
 https://aizere-create.github.io/UniShare/
 # License
-Under MIT License[ LICENSE](https://github.com/Aizere-create/UniShare/blob/0b4608767d2623c1d8c19b8d2f88eb7f21c88667/LICENSE)
+Under [MIT License](https://github.com/Aizere-create/UniShare/blob/0b4608767d2623c1d8c19b8d2f88eb7f21c88667/LICENSE)
