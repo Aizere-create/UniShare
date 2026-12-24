@@ -182,6 +182,16 @@
   .share-form-modal{display:block}
   .feature-placeholder{padding:8px 0;color:var(--muted);line-height:1.6}
   .people-intro{margin:4px 0 14px;color:var(--muted);font-size:.9rem}
+  .tracker-list,.university-list{display:grid;gap:10px;margin-top:10px}
+  .tracker-item,.university-item{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--bg)}
+  .tracker-head,.university-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .tracker-university,.university-name{font-weight:800}
+  .tracker-program,.university-meta{font-size:.8rem;color:var(--muted);margin-top:3px}
+  .tracker-status{width:145px;flex:none}
+  .university-count{font-size:.76rem;color:var(--muted);white-space:nowrap}
+  .university-actions{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+  .feature-search{margin:4px 0 12px}
+  .feature-search input{width:100%}
   .people-result{border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin:10px 0;background:var(--bg)}
   .people-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .people-meta{font-size:.82rem;color:var(--muted);margin:5px 0 10px}
@@ -321,7 +331,8 @@
         <div>
           <label for="fDegree">Degree</label>
           <select id="fDegree">
-            <option value="">Bachelor's</option>
+            <option value="">Any degree</option>
+            <option>Bachelor's</option>
             <option>Master's</option>
             <option>PhD</option>
           </select>
@@ -548,21 +559,9 @@ function renderPeopleLikeMe() {
 
 function openFeatureModal(view) {
   const content = {
-    people: {
-      title: "People like me",
-      hint: "Find students with similar degrees, majors and application details.",
-      body: ""
-    },
-    applications: {
-      title: "Application tracker",
-      hint: "Keep track of the universities you are applying to.",
-      body: "The tracker will be connected to your own applications next. Your account is already required for this section."
-    },
-    universities: {
-      title: "Universities",
-      hint: "Explore universities and the application stories connected to them.",
-      body: "University profiles will be added here next. No external images or assets have been added."
-    }
+    people: { title: "People like me", hint: "Find students with similar degrees, majors and application details." },
+    applications: { title: "Application tracker", hint: "Track the universities in your own application stories." },
+    universities: { title: "Universities", hint: "Explore universities mentioned in UniShare application stories." }
   }[view];
   if (!content) return;
   authModal.classList.add("open");
@@ -574,7 +573,77 @@ function openFeatureModal(view) {
   featureTitle.textContent = content.title;
   featureHint.textContent = content.hint;
   if (view === "people") renderPeopleLikeMe();
-  else featureBody.textContent = content.body;
+  if (view === "applications") renderApplicationTracker();
+  if (view === "universities") renderUniversities();
+}
+
+function renderApplicationTracker() {
+  if (!isLoggedIn()) {
+    featureBody.innerHTML = `<div class="empty">Sign in to use your application tracker.</div>`;
+    return;
+  }
+  const mine = posts.filter(p => p.owner_id === currentUser.id);
+  if (!mine.length) {
+    featureBody.innerHTML = `<div class="feature-placeholder">You have not shared an application yet.<br><button type="button" class="btn-cm" id="trackerShareBtn">Share my application</button></div>`;
+    return;
+  }
+  featureBody.innerHTML = mine.map(p => {
+    const degree = getDegree(p);
+    const rows = (p.unis || []).map((u, i) => `
+      <div class="tracker-item">
+        <div class="tracker-head">
+          <div><div class="tracker-university">${esc(u.name)}</div><div class="tracker-program">${esc(p.program || "Undeclared major")}${degree ? " · " + esc(degree) : ""}${p.cycle ? " · " + esc(p.cycle) : ""}</div></div>
+          <select class="tracker-status" data-app-id="${esc(p.id)}" data-uni-index="${i}">
+            ${STATUSES.map(status => `<option ${status === u.status ? "selected" : ""}>${status}</option>`).join("")}
+          </select>
+        </div>
+      </div>`).join("");
+    return `<section><div class="tracker-list">${rows}</div></section>`;
+  }).join("");
+}
+
+async function updateTrackedStatus(appId, uniIndex, status) {
+  const app = posts.find(p => String(p.id) === String(appId));
+  if (!app || !app.unis || !app.unis[uniIndex]) return;
+  const oldStatus = app.unis[uniIndex].status;
+  app.unis[uniIndex].status = status;
+  if (sb) {
+    const { error } = await sb.from(SUPABASE_TABLE).update({ unis: app.unis }).eq("id", app.id).eq("owner_id", currentUser.id);
+    if (error) {
+      app.unis[uniIndex].status = oldStatus;
+      alert("Could not update the application: " + error.message);
+      renderApplicationTracker();
+      return;
+    }
+  }
+  saveLocal();
+}
+
+function renderUniversities() {
+  const map = new Map();
+  posts.forEach(p => (p.unis || []).forEach(u => {
+    const name = String(u.name || "").trim();
+    if (!name) return;
+    const key = name.toLowerCase();
+    if (!map.has(key)) map.set(key, { name, stories: [], statuses: {} });
+    const item = map.get(key);
+    item.stories.push({ id: p.id, name: p.name || "Anonymous", program: p.program || "Undeclared major", status: u.status || "Applied" });
+    item.statuses[u.status || "Applied"] = (item.statuses[u.status || "Applied"] || 0) + 1;
+  }));
+  const universities = [...map.values()].sort((a,b) => a.name.localeCompare(b.name));
+  featureBody.innerHTML = `<div class="feature-search"><input type="text" id="universityFeatureSearch" placeholder="Search universities…"></div><div class="university-list" id="universityResults">${universityCards(universities)}</div>`;
+  document.getElementById("universityFeatureSearch").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase().trim();
+    document.getElementById("universityResults").innerHTML = universityCards(universities.filter(u => u.name.toLowerCase().includes(q)));
+  });
+}
+
+function universityCards(universities) {
+  if (!universities.length) return `<div class="empty">No universities found.</div>`;
+  return universities.map(u => {
+    const statusText = Object.entries(u.statuses).map(([status, n]) => `${n} ${status.toLowerCase()}`).join(" · ");
+    return `<div class="university-item"><div class="university-head"><div><div class="university-name">${esc(u.name)}</div><div class="university-meta">${esc(statusText)}</div></div><span class="university-count">${u.stories.length} ${u.stories.length === 1 ? "story" : "stories"}</span></div><div class="university-actions"><button type="button" class="btn-cm university-view" data-university="${esc(u.name)}">View stories</button></div></div>`;
+  }).join("");
 }
 
 function showAuthTab(mode) {
@@ -653,15 +722,38 @@ document.querySelectorAll(".menu-item").forEach(b => b.onclick = () => {
 
 featureView.addEventListener("click", e => {
   const viewButton = e.target.closest(".people-view");
-  if (!viewButton) return;
-  const id = viewButton.dataset.peopleId;
-  closeAuthModal();
-  const card = [...feed.querySelectorAll(".card")].find(card => String(card.dataset.postId) === String(id));
-  if (card) {
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
-    card.style.outline = "2px solid var(--purple)";
-    setTimeout(() => { card.style.outline = ""; }, 1400);
+  if (viewButton) {
+    const id = viewButton.dataset.peopleId;
+    closeAuthModal();
+    const card = [...feed.querySelectorAll(".card")].find(card => String(card.dataset.postId) === String(id));
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.style.outline = "2px solid var(--purple)";
+      setTimeout(() => { card.style.outline = ""; }, 1400);
+    }
+    return;
   }
+  const universityButton = e.target.closest(".university-view");
+  if (universityButton) {
+    const university = universityButton.dataset.university;
+    closeAuthModal();
+    search.value = university;
+    render(university);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const trackerShare = e.target.closest("#trackerShareBtn");
+  if (trackerShare) {
+    featureView.hidden = true;
+    shareForm.hidden = false;
+    resetRows();
+  }
+});
+
+featureView.addEventListener("change", async e => {
+  const select = e.target.closest(".tracker-status");
+  if (!select) return;
+  await updateTrackedStatus(select.dataset.appId, Number(select.dataset.uniIndex), select.value);
 });
 
 document.getElementById("shareFromAccount").onclick = () => {
