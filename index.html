@@ -62,20 +62,43 @@
   @media (prefers-reduced-motion:reduce){.balloon{animation:none}}
 
   .wrap{position:relative;z-index:1;pointer-events:none}
-  .panel,.card,.toolbar,header h1,header p,footer p{pointer-events:auto}
+  .panel,.card,.toolbar,header h1,header p,footer p,.account-actions,.account-btn,.menu-wrap,.menu-btn,.menu-dropdown,.modal-backdrop,.auth-modal{pointer-events:auto}
 
-  header{padding:54px 20px 56px;text-align:center;color:var(--on-purple);
-    background:linear-gradient(135deg,var(--dpurple),var(--purple));border-radius:0 0 46px 46px;pointer-events:auto}
-  header h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:800;letter-spacing:-1.5px;line-height:1.05}
+  header{padding:22px 24px;text-align:left;color:var(--on-purple);
+    background:linear-gradient(135deg,var(--dpurple),var(--purple));border-radius:0 0 18px 18px;pointer-events:auto}
+  .header-inner{max-width:1220px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:flex;align-items:baseline;gap:14px;min-width:0}
+  header h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1.5px;line-height:1.05}
   header h1 span{color:var(--lpurple)}
-  header p{max-width:480px;margin:10px auto 0;font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.55rem;color:var(--yellow);font-weight:600}
+  header p{margin:0;font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.25rem;color:var(--yellow);font-weight:600}
+  .account-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .account-btn,.menu-btn{width:40px;height:40px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+  .account-btn{border-radius:50%;font-weight:800}
+  .menu-btn{border-radius:9px;font-size:1.25rem;line-height:1}
+  .menu-btn span{display:block;width:18px;height:2px;background:#fff;margin:3px auto;border-radius:2px}
+  .menu-wrap{position:relative}
+  .menu-dropdown{position:absolute;right:0;top:48px;width:220px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:7px;display:none;z-index:100}
+  .menu-dropdown.open{display:block}
+  .menu-item{width:100%;display:block;text-align:left;border:0;background:transparent;color:var(--ink);padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer}
+  .menu-item:hover{background:var(--lp-soft)}
+  .menu-item strong{display:block}
+  .menu-item small{display:block;color:var(--muted);font-size:.75rem;margin-top:1px}
 
-  .container{max-width:1180px;margin:0 auto;padding:30px 20px 10px}
-  .layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
-  .left{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding:4px 6px 12px 2px;pointer-events:none}
+  .container{max-width:1220px;margin:0 auto;padding:28px 20px 10px}
+  .layout{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:start}
+  .left{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;padding:0 4px 12px 0;pointer-events:none}
 
-  .panel,.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
-  .panel{padding:24px;border-top:6px solid var(--purple)}
+  .panel,.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .panel{padding:18px;border-top:4px solid var(--purple)}
+  .side-nav{display:grid;gap:4px;margin-bottom:18px}
+  .side-link{display:block;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:10px 12px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+  .side-link:hover,.side-link.active{background:var(--lp-soft);color:var(--purple)}
+  .filter-heading{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;font-weight:800}
+  .filter-heading button{border:0;background:none;color:var(--purple);font:inherit;font-size:.8rem;cursor:pointer}
+  .more-filters{display:none}
+  .more-filters.open{display:block}
+  .auth-note{padding:11px 12px;background:var(--yellow);border-radius:10px;color:var(--dpurple);font-size:.82rem;margin-top:14px}
+  .auth-note button{margin-top:7px;border:0;background:var(--purple);color:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
   .panel h2{font-size:1.35rem;font-weight:800;letter-spacing:-.4px}
   .panel .hint{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.3rem;color:var(--purple);margin:0 0 4px}
 
@@ -97,10 +120,10 @@
   .extra-sec .btn-add{background:#fff}
 
   .toolbar{display:flex;gap:12px;margin-bottom:18px;align-items:center;flex-wrap:wrap}
-  .toolbar input{flex:1;min-width:180px;border-radius:999px;padding:12px 18px;background:var(--card)}
+  .toolbar input{flex:1;min-width:180px;border-radius:10px;padding:12px 15px;background:var(--card)}
   .toolbar .count{font-weight:700;font-size:.9rem;color:var(--muted);white-space:nowrap}
   .feed{display:grid;gap:18px;padding-bottom:50px}
-  .card{padding:20px 22px}
+  .card{padding:18px 20px}
   .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .author{font-weight:800;font-size:1.1rem}
   .program{font-family:"Caveat","Bradley Hand","Comic Sans MS",cursive;font-size:1.3rem;color:var(--purple);font-weight:700;line-height:1.2}
@@ -114,7 +137,7 @@
   .chip i{font-style:normal;color:var(--muted)}
   .uni-list{list-style:none;margin-top:12px}
   .uni-list li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-weight:600;font-size:.93rem}
-  .badge{font-size:.74rem;font-weight:700;padding:3px 11px;border-radius:999px}
+  .badge{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:8px}
   .st-admitted{color:var(--s-adm-t);background:var(--s-adm)}
   .st-rejected{color:var(--s-rej-t);background:var(--s-rej)}
   .st-waitlisted{color:var(--s-wl-t);background:var(--s-wl)}
@@ -128,7 +151,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 20px 28px}
 
   .uni-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-  .btn-applied{border:1.5px solid var(--purple);background:transparent;color:var(--purple);border-radius:999px;padding:2px 11px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+  .btn-applied{border:1.5px solid var(--purple);background:transparent;color:var(--purple);border-radius:8px;padding:2px 11px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
   .btn-applied:hover{background:var(--lp-soft)}
   .btn-applied.on{background:var(--purple);color:#fff}
   .cm{padding:10px 12px;margin:8px 0;background:var(--lp-soft);border-radius:14px}
@@ -144,8 +167,28 @@
   .cm-row input{flex:1;min-width:0}
   .cm-row select{width:150px;flex:none}
   .cm-form textarea{min-height:64px}
-  .btn-cm{margin-top:8px;padding:8px 18px;border:none;border-radius:999px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
-  @media (max-width:900px){.layout{grid-template-columns:1fr}.left{position:static;max-height:none;overflow:visible}}
+  .btn-cm{margin-top:8px;padding:8px 18px;border:none;border-radius:8px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(42,22,80,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
+  .modal-backdrop.open{display:flex}
+  .auth-modal{position:relative;width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(52,25,94,.25);padding:24px}
+  .modal-close{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--muted);font-size:1.6rem;cursor:pointer}
+  .auth-modal h2{font-size:1.4rem;margin-bottom:4px}
+  .modal-hint{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+  .auth-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .auth-tab{border:0;background:none;color:var(--muted);padding:9px 12px;font:inherit;font-weight:700;cursor:pointer;border-bottom:2px solid transparent}
+  .auth-tab.active{color:var(--purple);border-bottom-color:var(--purple)}
+  .auth-error{min-height:1.2em;color:var(--s-rej-t);font-size:.85rem;margin-top:8px}
+  .share-form-modal[hidden], #accountView[hidden], #featureView[hidden]{display:none}
+  .share-form-modal{display:block}
+  .feature-placeholder{padding:8px 0;color:var(--muted);line-height:1.6}
+  .people-intro{margin:4px 0 14px;color:var(--muted);font-size:.9rem}
+  .people-result{border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin:10px 0;background:var(--bg)}
+  .people-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .people-meta{font-size:.82rem;color:var(--muted);margin:5px 0 10px}
+  .people-view{margin-top:10px;width:auto;padding:8px 12px}
+  .program-meta{font-size:.78rem;color:var(--muted);margin-top:2px}
+  #signOutBtn{display:block;width:100%;margin-top:10px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}.left{position:static;max-height:none;overflow:visible}.header-inner{align-items:flex-start}.brand{flex-direction:column;gap:2px}.menu-dropdown{right:-4px}}
   @media (max-width:520px){.grid2{grid-template-columns:1fr}.row select{width:106px}}
 </style>
 </head>
@@ -155,63 +198,144 @@
 
 <div class="wrap">
 <header>
-  <h1>Uni<span>Share</span></h1>
-  <p>real application stories from real students </p>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Uni<span>Share</span></h1>
+      <p>real application stories from real students</p>
+    </div>
+    <div class="account-actions">
+      <button class="account-btn" id="accountBtn" type="button" title="Account">A</button>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="menu-dropdown" id="menuDropdown">
+          <button class="menu-item" data-view="people" type="button"><strong>People like me</strong><small>Find similar applicants</small></button>
+          <button class="menu-item" data-view="applications" type="button"><strong>Application tracker</strong><small>Track your applications</small></button>
+          <button class="menu-item" data-view="universities" type="button"><strong>Universities</strong><small>Explore university profiles</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <div class="container">
  <div class="layout">
 
-  <!-- LEFT -->
+  <!-- LEFT: filters only -->
   <aside class="left">
-    <form class="panel" id="shareForm">
-      <h2>Share your application</h2>
-      <p class="hint">your story helps the next applicant</p>
+    <div class="panel">
+      <nav class="side-nav" aria-label="Explore">
+        <button class="side-link active" type="button">Explore stories</button>
+      </nav>
 
-      <div class="grid2">
-        <div><label for="fName">Your name</label>
-          <input type="text" id="fName" placeholder="Blank = anonymous" /></div>
-        <div><label for="fCycle">Application cycle</label>
-          <input type="text" id="fCycle" placeholder="e.g. Fall 2026" /></div>
+      <div class="filter-heading">
+        <span>Filters</span>
+        <button type="button" id="resetFilters">Reset</button>
       </div>
 
-      <label for="fProgram">Program / major</label>
-      <input type="text" id="fProgram" placeholder="e.g. MSc Computer Science" />
+      <label for="filterCountry">Country</label>
+      <select id="filterCountry"><option value="">Any country</option></select>
 
-      <label>My stats</label>
-      <div id="statRows"></div>
-      <button type="button" class="btn-add" id="addStat">+ add stat (GPA, SAT, IELTS…)</button>
+      <label for="filterMajor">Major</label>
+      <select id="filterMajor"><option value="">Any major</option></select>
 
-      <label>Extracurricular activities</label>
-      <div class="extra-sec">
-        <div id="extraRows"></div>
-        <button type="button" class="btn-add" id="addExtra">+ add extracurricular</button>
+      <label for="filterDegree">Degree</label>
+      <select id="filterDegree">
+        <option value="">Any degree</option>
+        <option>Bachelor's</option>
+        <option>Master's</option>
+        <option>PhD</option>
+      </select>
+
+      <button type="button" class="btn-add" id="moreFiltersBtn">+ more filters</button>
+      <div class="more-filters" id="moreFilters">
+        <label for="filterCycle">Application cycle</label>
+        <input type="text" id="filterCycle" placeholder="e.g. Fall 2026" />
+        <label for="filterUniversity">University</label>
+        <input type="text" id="filterUniversity" placeholder="University name" />
       </div>
 
-      <label>Universities I applied to</label>
-      <div id="uniRows"></div>
-      <button type="button" class="btn-add" id="addUni">+ add university</button>
-
-      <label for="fLetter">Motivational letter <small>(optional)</small></label>
-      <textarea id="fLetter" placeholder="Paste your letter here if you want to share it…"></textarea>
-
-      <label for="fNotes">Notes &amp; interview experience <small>(optional)</small></label>
-      <textarea id="fNotes" placeholder="How was the interview? Any tips for others?"></textarea>
-
-      <button type="submit" class="btn-submit">Share my application</button>
-    </form>
+      <div class="auth-note" id="authNote">
+        You can browse anonymously. Create an account when you want to share your application or contribute.
+        <button type="button" id="joinBtn">Create account</button>
+      </div>
+    </div>
   </aside>
 
-  <!-- RIGHT -->
+  <!-- MAIN: filters + other students' applications -->
   <section>
     <div class="toolbar">
-      <input type="text" id="search" placeholder="🔍 Search by university, program, activity or name…" />
+      <input type="text" id="search" placeholder="Search by university, program, activity or name…" />
       <span class="count" id="count"></span>
     </div>
     <main class="feed" id="feed"></main>
   </section>
 
  </div>
+</div>
+
+<!-- AUTH / APPLICATION MODAL -->
+<div class="modal-backdrop" id="authModal" aria-hidden="true">
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" id="closeAuth" type="button" aria-label="Close">×</button>
+    <div id="authView">
+      <h2 id="authTitle">Create your UniShare account</h2>
+      <p class="modal-hint">You can read applications anonymously. An account is only needed to contribute.</p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="signup">Create account</button>
+        <button type="button" class="auth-tab" data-auth-tab="signin">Sign in</button>
+      </div>
+      <form id="authForm">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" required autocomplete="email" />
+        <label for="authPassword">Password</label>
+        <input type="password" id="authPassword" required minlength="6" autocomplete="new-password" />
+        <button class="btn-submit" type="submit" id="authSubmit">Create account</button>
+      </form>
+      <p class="auth-error" id="authError"></p>
+    </div>
+
+    <div id="accountView" hidden>
+      <h2>Your UniShare account</h2>
+      <p class="modal-hint">Signed in as <strong id="accountEmail"></strong></p>
+      <button type="button" class="btn-submit" id="shareFromAccount">Share my application</button>
+      <button type="button" class="btn-cm" id="signOutBtn">Sign out</button>
+    </div>
+
+    <div id="featureView" hidden>
+      <h2 id="featureTitle"></h2>
+      <p class="modal-hint" id="featureHint"></p>
+      <div class="feature-placeholder" id="featureBody"></div>
+    </div>
+
+    <form id="shareForm" class="share-form-modal" hidden>
+      <h2>Share your application</h2>
+      <p class="modal-hint">Your account lets you contribute. Your application can still be shown as Anonymous.</p>
+      <div class="grid2">
+        <div><label for="fName">Your name</label><input type="text" id="fName" placeholder="Blank = anonymous" /></div>
+        <div><label for="fCycle">Application cycle</label><input type="text" id="fCycle" placeholder="e.g. Fall 2026" /></div>
+      </div>
+      <div class="grid2">
+        <div><label for="fProgram">Program / major</label><input type="text" id="fProgram" placeholder="e.g. Mechanical Engineering" /></div>
+        <div>
+          <label for="fDegree">Degree</label>
+          <select id="fDegree">
+            <option value="">Bachelor's</option>
+            <option>Master's</option>
+            <option>PhD</option>
+          </select>
+        </div>
+      </div>
+      <label>My stats</label><div id="statRows"></div>
+      <button type="button" class="btn-add" id="addStat">+ add stat (GPA, SAT, IELTS…)</button>
+      <label>Extracurricular activities</label><div class="extra-sec"><div id="extraRows"></div><button type="button" class="btn-add" id="addExtra">+ add extracurricular</button></div>
+      <label>Universities I applied to</label><div id="uniRows"></div><button type="button" class="btn-add" id="addUni">+ add university</button>
+      <label for="fLetter">Motivational letter <small>(optional)</small></label><textarea id="fLetter" placeholder="Paste your letter here if you want to share it…"></textarea>
+      <label for="fNotes">Notes &amp; interview experience <small>(optional)</small></label><textarea id="fNotes" placeholder="How was the interview? Any tips for others?"></textarea>
+      <button type="submit" class="btn-submit">Share my application</button>
+    </form>
+  </div>
 </div>
 
 <footer><p id="storeNote"></p></footer>
@@ -231,7 +355,7 @@ try {
 
 const KEY = "unishare_posts_v2";
 const seed = [{
-  id: 1, name: "Anonymous", program: "BSc Computer Science", cycle: "Fall 2025",
+  id: 1, name: "Anonymous", program: "BSc Computer Science", degree: "Bachelor's", cycle: "Fall 2025",
   stats: [{label:"GPA",value:"3.9 / 4.0"},{label:"SAT",value:"1480"},{label:"IELTS",value:"7.5"}],
   extras: [{name:"Robotics club",role:"Captain, 2 years"},{name:"Math olympiad",role:"Regional finalist"},{name:"Volunteer tutoring",role:"150+ hours"}],
   unis: [{name:"TU Munich",status:"Admitted"},{name:"TU Delft",status:"Enrolled"},{name:"ETH Zurich",status:"Rejected"}],
@@ -275,14 +399,308 @@ function saveExtra() {
   extra = { comments: posts.flatMap(p => p.comments || []), interests: posts.flatMap(p => p.interests || []) };
   try { localStorage.setItem(XKEY, JSON.stringify(extra)); } catch (e) {}
 }
-async function initAuth() {            //  anonymous
+let currentUser = null;
+async function initAuth() {
   if (!sb) return;
   try {
-    let { data: { session } } = await sb.auth.getSession();
-    if (!session) { const r = await sb.auth.signInAnonymously(); if (r.error) console.error(r.error); session = r.data && r.data.session; }
-    if (session) meId = session.user.id;
+    const { data: { session } } = await sb.auth.getSession();
+    currentUser = session ? session.user : null;
+    meId = currentUser ? currentUser.id : meId;
+    sb.auth.onAuthStateChange((_event, sessionNow) => {
+      currentUser = sessionNow ? sessionNow.user : null;
+      if (currentUser) meId = currentUser.id;
+      updateAccountUI();
+      render(search.value);
+    });
   } catch (e) { console.error(e); }
 }
+function isLoggedIn() { return !!currentUser; }
+function requireAuth() {
+  if (isLoggedIn()) return true;
+  openAuthModal("signup");
+  return false;
+}
+const authModal = document.getElementById("authModal");
+const authForm = document.getElementById("authForm");
+const authView = document.getElementById("authView");
+const authTitle = document.getElementById("authTitle");
+const authSubmit = document.getElementById("authSubmit");
+const authError = document.getElementById("authError");
+const shareForm = document.getElementById("shareForm");
+const accountView = document.getElementById("accountView");
+const accountEmail = document.getElementById("accountEmail");
+const featureView = document.getElementById("featureView");
+const featureTitle = document.getElementById("featureTitle");
+const featureHint = document.getElementById("featureHint");
+const featureBody = document.getElementById("featureBody");
+const menuBtn = document.getElementById("menuBtn");
+const menuDropdown = document.getElementById("menuDropdown");
+
+function openAuthModal(mode = "signup") {
+  authModal.classList.add("open");
+  authModal.setAttribute("aria-hidden", "false");
+  showAuthTab(mode);
+}
+function closeAuthModal() {
+  authModal.classList.remove("open");
+  authModal.setAttribute("aria-hidden", "true");
+  shareForm.hidden = true;
+  authView.hidden = false;
+  accountView.hidden = true;
+  featureView.hidden = true;
+  authError.textContent = "";
+}
+
+function getDegree(p) {
+  if (p.degree) return p.degree;
+  const program = String(p.program || "").toLowerCase();
+  if (/\b(phd|ph\.d|doctorate|doctoral)\b/.test(program)) return "PhD";
+  if (/\b(master|msc|m\.sc|ma|m\.a)\b/.test(program)) return "Master's";
+  if (/\b(bachelor|bsc|b\.sc|ba|b\.a|beng|b\.eng)\b/.test(program)) return "Bachelor's";
+  return "";
+}
+
+function degreeMatches(p, degree) {
+  return !degree || getDegree(p).toLowerCase() === degree.toLowerCase();
+}
+
+function similarityScore(a, b) {
+  let score = 0;
+  const ad = getDegree(a).toLowerCase();
+  const bd = getDegree(b).toLowerCase();
+  if (ad && bd && ad === bd) score += 4;
+
+  const am = String(a.program || "").toLowerCase().trim();
+  const bm = String(b.program || "").toLowerCase().trim();
+  if (am && bm) {
+    if (am === bm) score += 5;
+    else {
+      const aWords = new Set(am.replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter(w => w.length > 2));
+      const bWords = new Set(bm.replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter(w => w.length > 2));
+      const overlap = [...aWords].filter(w => bWords.has(w)).length;
+      score += Math.min(overlap, 3);
+    }
+  }
+
+  if (a.cycle && b.cycle && String(a.cycle).toLowerCase() === String(b.cycle).toLowerCase()) score += 2;
+
+  const aStats = new Set((a.stats || []).map(x => String(x.label || "").toLowerCase()));
+  const bStats = new Set((b.stats || []).map(x => String(x.label || "").toLowerCase()));
+  score += [...aStats].filter(x => x && bStats.has(x)).length;
+
+  return score;
+}
+
+function peopleCardHtml(p, score) {
+  const degree = getDegree(p);
+  const stats = (p.stats || []).slice(0, 4).map(s => `<span class="chip"><b>${esc(s.label)}</b> ${esc(s.value)}</span>`).join("");
+  const universities = (p.unis || []).slice(0, 3).map(u => esc(u.name)).join(", ");
+  return `<div class="people-result" data-people-id="${esc(p.id)}">
+    <div class="people-result-head">
+      <div>
+        <div class="author">${esc(p.name || "Anonymous")}</div>
+        <div class="program">${esc(p.program || "Undeclared major")}</div>
+      </div>
+      ${degree ? `<span class="badge st-applied">${esc(degree)}</span>` : ""}
+    </div>
+    <div class="people-meta">${p.cycle ? esc(p.cycle) : "Application cycle not specified"}${universities ? ` · ${universities}` : ""}</div>
+    ${stats ? `<div class="chips">${stats}</div>` : ""}
+    <button type="button" class="btn-cm people-view" data-people-id="${esc(p.id)}">View story</button>
+  </div>`;
+}
+
+function renderPeopleLikeMe() {
+  const currentApplications = isLoggedIn()
+    ? posts.filter(p => p.owner_id === currentUser.id).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+    : [];
+  const mine = currentApplications[0];
+
+  let matches = [];
+  let intro = "";
+
+  if (mine) {
+    matches = posts
+      .filter(p => String(p.id) !== String(mine.id) && p.owner_id !== currentUser.id)
+      .map(p => ({ p, score: similarityScore(mine, p) }))
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+    intro = `Based on your ${getDegree(mine) ? esc(getDegree(mine).toLowerCase()) + " " : ""}application and major.`;
+  } else {
+    const degree = document.getElementById("filterDegree").value;
+    const major = document.getElementById("filterMajor").value;
+    const country = document.getElementById("filterCountry").value;
+    const cycle = document.getElementById("filterCycle").value.trim().toLowerCase();
+
+    matches = posts.filter(p =>
+      degreeMatches(p, degree) &&
+      (!major || String(p.program || "").toLowerCase() === major.toLowerCase()) &&
+      (!cycle || String(p.cycle || "").toLowerCase().includes(cycle)) &&
+      (!country || (p.unis || []).some(u => String(u.name || "").toLowerCase().includes(country.toLowerCase())))
+    ).slice(0, 8).map(p => ({ p, score: 0 }));
+    intro = (degree || major || country || cycle)
+      ? "These stories match the filters you currently selected."
+      : "Sign in and share an application to get personalized matches. You can also use the filters on the main page.";
+  }
+
+  featureBody.innerHTML = `<div class="people-intro">${intro}</div>${matches.length ? matches.map(x => peopleCardHtml(x.p, x.score)).join("") : `<div class="empty">No similar application stories found yet.</div>`}`;
+}
+
+function openFeatureModal(view) {
+  const content = {
+    people: {
+      title: "People like me",
+      hint: "Find students with similar degrees, majors and application details.",
+      body: ""
+    },
+    applications: {
+      title: "Application tracker",
+      hint: "Keep track of the universities you are applying to.",
+      body: "The tracker will be connected to your own applications next. Your account is already required for this section."
+    },
+    universities: {
+      title: "Universities",
+      hint: "Explore universities and the application stories connected to them.",
+      body: "University profiles will be added here next. No external images or assets have been added."
+    }
+  }[view];
+  if (!content) return;
+  authModal.classList.add("open");
+  authModal.setAttribute("aria-hidden", "false");
+  authView.hidden = true;
+  shareForm.hidden = true;
+  accountView.hidden = true;
+  featureView.hidden = false;
+  featureTitle.textContent = content.title;
+  featureHint.textContent = content.hint;
+  if (view === "people") renderPeopleLikeMe();
+  else featureBody.textContent = content.body;
+}
+
+function showAuthTab(mode) {
+  authView.hidden = false;
+  shareForm.hidden = true;
+  accountView.hidden = true;
+  featureView.hidden = true;
+  document.querySelectorAll(".auth-tab").forEach(b => b.classList.toggle("active", b.dataset.authTab === mode));
+  const signup = mode === "signup";
+  authTitle.textContent = signup ? "Create your UniShare account" : "Sign in to UniShare";
+  authSubmit.textContent = signup ? "Create account" : "Sign in";
+  document.getElementById("authPassword").setAttribute("autocomplete", signup ? "new-password" : "current-password");
+  authError.textContent = "";
+  authForm.dataset.mode = mode;
+}
+function updateAccountUI() {
+  const btn = document.getElementById("accountBtn");
+  const note = document.getElementById("authNote");
+  if (isLoggedIn()) {
+    btn.textContent = (currentUser.email || "U").charAt(0).toUpperCase();
+    btn.title = currentUser.email || "Account";
+    note.innerHTML = "You are signed in. You can share your application or contribute to stories.";
+  } else {
+    btn.textContent = "A";
+    btn.title = "Sign in or create an account";
+    note.innerHTML = 'You can browse anonymously. Create an account when you want to share your application or contribute.<button type="button" id="joinBtn">Create account</button>';
+    document.getElementById("joinBtn").onclick = () => openAuthModal("signup");
+  }
+}
+menuBtn.onclick = e => {
+  e.stopPropagation();
+  const open = menuDropdown.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+};
+document.addEventListener("click", e => {
+  if (!e.target.closest(".menu-wrap")) {
+    menuDropdown.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+const accountBtn = document.getElementById("accountBtn");
+accountBtn.onclick = () => {
+  if (isLoggedIn()) {
+    openAccountModal();
+  } else {
+    openAuthModal("signin");
+  }
+};
+
+function openAccountModal() {
+  authModal.classList.add("open");
+  authModal.setAttribute("aria-hidden", "false");
+  authView.hidden = true;
+  shareForm.hidden = true;
+  accountView.hidden = false;
+  accountEmail.textContent = currentUser?.email || "Signed in";
+  authError.textContent = "";
+}
+
+document.getElementById("joinBtn").onclick = () => openAuthModal("signup");
+document.getElementById("closeAuth").onclick = closeAuthModal;
+authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
+document.querySelectorAll(".auth-tab").forEach(b => b.onclick = () => showAuthTab(b.dataset.authTab));
+
+document.querySelectorAll(".menu-item").forEach(b => b.onclick = () => {
+  menuDropdown.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  const view = b.dataset.view;
+  if (view === "applications" && !isLoggedIn()) {
+    openAuthModal("signin");
+    return;
+  }
+  openFeatureModal(view);
+});
+
+featureView.addEventListener("click", e => {
+  const viewButton = e.target.closest(".people-view");
+  if (!viewButton) return;
+  const id = viewButton.dataset.peopleId;
+  closeAuthModal();
+  const card = [...feed.querySelectorAll(".card")].find(card => String(card.dataset.postId) === String(id));
+  if (card) {
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.style.outline = "2px solid var(--purple)";
+    setTimeout(() => { card.style.outline = ""; }, 1400);
+  }
+});
+
+document.getElementById("shareFromAccount").onclick = () => {
+  accountView.hidden = true;
+  featureView.hidden = true;
+  shareForm.hidden = false;
+  resetRows();
+};
+
+document.getElementById("signOutBtn").onclick = async () => {
+  if (!sb) return;
+  const { error } = await sb.auth.signOut();
+  if (error) { authError.textContent = error.message; return; }
+  closeAuthModal();
+};
+
+authForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  authError.textContent = "";
+  if (!sb) { authError.textContent = "Account registration needs the connected Supabase project."; return; }
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const mode = authForm.dataset.mode || "signup";
+  const result = mode === "signup" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+  if (result.error) { authError.textContent = result.error.message; return; }
+  if (mode === "signup" && result.data.user && !result.data.session) {
+    authError.textContent = "Account created. Check your email to confirm your account, then sign in.";
+    return;
+  }
+  currentUser = result.data.user || null;
+  if (currentUser) meId = currentUser.id;
+  updateAccountUI();
+  authView.hidden = true;
+  accountView.hidden = true;
+  featureView.hidden = true;
+  shareForm.hidden = false;
+  resetRows();
+});
+
 async function loadAll() {
   await initAuth();
   const apps = await loadPosts();
@@ -341,10 +759,11 @@ function cardHtml(p) {
     const on = ints.some(x => x.user_id === meId);
     return `<li><span>${esc(u.name)}</span><span class="uni-right"><button type="button" class="btn-applied${on ? " on" : ""}" data-id="${esc(p.id)}" data-ui="${i}">${on ? "✓ Applying" : "+ I’m applying"}${ints.length ? " · " + ints.length : ""}</button><span class="badge ${stClass[u.status] || "st-applied"}">${esc(u.status)}</span></span></li>`;
   }).join("");
-  return `<article class="card">
+  return `<article class="card" data-post-id="${esc(p.id)}">
     <div class="card-head">
       <div><div class="author">${esc(p.name)}</div>
-      <div class="program">${esc(p.program || "Undeclared major")}${p.cycle ? " · " + esc(p.cycle) : ""}</div></div>
+      <div class="program">${esc(p.program || "Undeclared major")}</div>
+      <div class="program-meta">${getDegree(p) ? esc(getDegree(p)) : "Degree not specified"}${p.cycle ? " · " + esc(p.cycle) : ""}</div></div>
       ${(!sb || p.owner_id === meId) ? `<button class="btn-delete" data-id="${esc(p.id)}" title="Delete">×</button>` : ""}
     </div>
     ${stats ? `<div class="sub">stats</div><div class="chips">${stats}</div>` : ""}
@@ -360,16 +779,19 @@ const openComments = new Set();
 function commentsHtml(p) {
   const cs = p.comments || [];
   const list = cs.map(c => `<div class="cm"><div class="cm-head"><b>${esc(c.author_name || "Anonymous")}</b><span class="role r-${esc(c.role || "other")}">${esc(ROLES[c.role] || "Other")}</span><span class="cm-time">${esc(new Date(c.created_at).toLocaleDateString())}</span></div><p>${esc(c.body)}</p></div>`).join("");
-  return `<details class="comments" data-id="${esc(p.id)}" ${openComments.has(String(p.id)) ? "open" : ""}><summary>💬 Comments (${cs.length})</summary>${list || `<p class="cm-empty">No comments yet — ask a question or share feedback.</p>`}
-    <div class="cm-form" data-id="${esc(p.id)}"><div class="cm-row"><input type="text" class="cm-name" placeholder="Your name (optional)" maxlength="60" /><select class="cm-role"><option value="applicant">I’m applying</option><option value="student">I study there</option><option value="other">Other</option></select></div><textarea class="cm-body" maxlength="1000" placeholder="Write a question, feedback or advice…"></textarea><button type="button" class="btn-cm">Post comment</button></div></details>`;
+  const contribution = isLoggedIn() ? `<div class="cm-form" data-id="${esc(p.id)}"><div class="cm-row"><input type="text" class="cm-name" placeholder="Your name (optional)" maxlength="60" /><select class="cm-role"><option value="applicant">I’m applying</option><option value="student">I study there</option><option value="other">Other</option></select></div><textarea class="cm-body" maxlength="1000" placeholder="Write a question, feedback or advice…"></textarea><button type="button" class="btn-cm">Post comment</button></div>` : `<div class="auth-note">Sign in to ask a question or leave a comment. <button type="button" class="comment-signin">Sign in</button></div>`;
+  return `<details class="comments" data-id="${esc(p.id)}" ${openComments.has(String(p.id)) ? "open" : ""}><summary>💬 Comments (${cs.length})</summary>${list || `<p class="cm-empty">No comments yet.</p>`}${contribution}</details>`;
 }
 feed.addEventListener("toggle", e => {
   const d = e.target;
   if (d.classList && d.classList.contains("comments")) { d.open ? openComments.add(d.dataset.id) : openComments.delete(d.dataset.id); }
 }, true);
 feed.addEventListener("click", async e => {
+  const signIn = e.target.closest(".comment-signin");
+  if (signIn) { openAuthModal("signin"); return; }
   const ap = e.target.closest(".btn-applied");
   if (ap) {
+    if (!requireAuth()) return;
     const p = posts.find(x => String(x.id) === ap.dataset.id); if (!p) return;
     const uni = p.unis[+ap.dataset.ui].name;
     p.interests = p.interests || [];
@@ -386,6 +808,7 @@ feed.addEventListener("click", async e => {
   }
   const cb = e.target.closest(".btn-cm");
   if (cb) {
+    if (!requireAuth()) return;
     const form = cb.closest(".cm-form");
     const p = posts.find(x => String(x.id) === form.dataset.id); if (!p) return;
     const body = form.querySelector(".cm-body").value.trim(); if (!body) return;
@@ -398,17 +821,40 @@ feed.addEventListener("click", async e => {
   }
 });
 
-function render(filter = "") {
-  const f = filter.toLowerCase();
-  const shown = posts.filter(p => !f || p.name.toLowerCase().includes(f) ||
-    (p.program || "").toLowerCase().includes(f) ||
-    p.unis.some(u => u.name.toLowerCase().includes(f)) ||
-    (p.extras || []).some(x => x.name.toLowerCase().includes(f)));
-  feed.innerHTML = shown.length ? shown.map(cardHtml).join("")
-    : `<div class="empty">No stories found — be the first to share one! ☜</div>`;
+function render(filter = "") { applyFilters(); }
+function populateFilters() {
+  const countries = new Set(), majors = new Set();
+  posts.forEach(p => {
+    const program = p.program || "";
+    if (program) majors.add(program);
+    (p.unis || []).forEach(u => {
+      const parts = String(u.name).split(",");
+      if (parts.length > 1) countries.add(parts[parts.length - 1].trim());
+    });
+  });
+  const countryEl = document.getElementById("filterCountry");
+  const majorEl = document.getElementById("filterMajor");
+  countryEl.innerHTML = '<option value="">Any country</option>' + [...countries].sort().map(x => `<option>${esc(x)}</option>`).join("");
+  majorEl.innerHTML = '<option value="">Any major</option>' + [...majors].sort().map(x => `<option>${esc(x)}</option>`).join("");
+}
+function applyFilters() {
+  const country = document.getElementById("filterCountry").value.toLowerCase();
+  const major = document.getElementById("filterMajor").value.toLowerCase();
+  const degree = document.getElementById("filterDegree").value.toLowerCase();
+  const cycle = document.getElementById("filterCycle").value.toLowerCase();
+  const university = document.getElementById("filterUniversity").value.toLowerCase();
+  const q = search.value.toLowerCase();
+  const shown = posts.filter(p => {
+    const text = [p.name,p.program,p.cycle,getDegree(p),...(p.extras||[]).map(x=>x.name),...(p.unis||[]).map(x=>x.name)].join(" ").toLowerCase();
+    return (!q || text.includes(q)) && (!major || (p.program||"").toLowerCase() === major) && (!cycle || (p.cycle||"").toLowerCase().includes(cycle)) && degreeMatches(p, degree) && (!university || (p.unis||[]).some(u => u.name.toLowerCase().includes(university))) && (!country || (p.unis||[]).some(u => u.name.toLowerCase().includes(country)));
+  });
+  feed.innerHTML = shown.length ? shown.map(cardHtml).join("") : `<div class="empty">No stories found.</div>`;
   count.textContent = `${shown.length} ${shown.length === 1 ? "story" : "stories"}`;
 }
 search.addEventListener("input", () => render(search.value));
+["filterCountry","filterMajor","filterDegree","filterCycle","filterUniversity"].forEach(id => document.getElementById(id).addEventListener("input", render));
+document.getElementById("resetFilters").onclick = () => { ["filterCountry","filterMajor","filterDegree","filterCycle","filterUniversity"].forEach(id => document.getElementById(id).value = ""); render(); };
+document.getElementById("moreFiltersBtn").onclick = () => document.getElementById("moreFilters").classList.toggle("open");
 feed.addEventListener("click", async e => {
   const btn = e.target.closest(".btn-delete");
   if (!btn) return;
@@ -418,6 +864,7 @@ feed.addEventListener("click", async e => {
 });
 document.getElementById("shareForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (!requireAuth()) return;
   const stats = [...document.querySelectorAll("#statRows .row")].map(r => ({
     label: r.querySelector(".stat-label").value.trim(), value: r.querySelector(".stat-value").value.trim()
   })).filter(s => s.label && s.value);
@@ -432,7 +879,9 @@ document.getElementById("shareForm").addEventListener("submit", async e => {
     id: Date.now(),
     name: document.getElementById("fName").value.trim() || "Anonymous",
     program: document.getElementById("fProgram").value.trim(),
+    degree: document.getElementById("fDegree").value,
     cycle: document.getElementById("fCycle").value.trim(),
+    owner_id: currentUser.id,
     stats, extras, unis,
     letter: document.getElementById("fLetter").value.trim(),
     notes: document.getElementById("fNotes").value.trim()
@@ -440,9 +889,10 @@ document.getElementById("shareForm").addEventListener("submit", async e => {
   if (!saved) return;
   posts.unshift(saved); saveLocal(); render(search.value);
   e.target.reset(); resetRows();
+  closeAuthModal();
   feed.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-loadAll().then(p => { posts = p; render(); });
+loadAll().then(p => { posts = p; populateFilters(); updateAccountUI(); render(); });
 
 /*  BALLOON_2 */
 (function () {
